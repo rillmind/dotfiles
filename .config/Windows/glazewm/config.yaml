@@ -306,3 +306,4 @@ window_rules:
       - window_process: { regex: "VALORANT" }
       - window_process: { regex: "God of war" }
       - window_process: { equals: "007 First Light" }
+      - window_process: { equals: "Hearthstone" }

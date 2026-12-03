@@ -168,7 +168,15 @@ function Invoke-Limpeza {
     Registrar (Get-Tamanho 'C:\Windows\ServiceProfiles\NetworkService\AppData\Local\Microsoft\Windows\DeliveryOptimization\Cache') 'Otimização de Entrega'
     if (-not $script:Seco) { Delete-DeliveryOptimizationCache -Force -ErrorAction SilentlyContinue }
 
-    # ── 5. Sobras de apps já desinstalados ──────────────────────────────────
+    # ── 5. Builds do Rust ───────────────────────────────────────────────────
+    # Pasta target/ de cada projeto Cargo em ~\dev (chegou a 15 GB). Volta ao compilar.
+    "`n== Builds do Rust =="
+    Get-ChildItem "$Perfil\dev" -Recurse -Depth 3 -Filter Cargo.toml -File -ErrorAction SilentlyContinue |
+        Where-Object { $_.FullName -notmatch '\\(target|node_modules)\\' } | ForEach-Object {
+            Remover-Pasta (Join-Path $_.DirectoryName 'target') "Rust target: $($_.Directory.Name)"
+        }
+
+    # ── 6. Sobras de apps já desinstalados ──────────────────────────────────
     # Só apaga se o app NÃO estiver instalado. Se você reinstalar um deles, os dados ficam.
     "`n== Sobras de apps desinstalados =="
     if (-not (Test-Path "$Local\Google\Chrome SxS\Application\chrome.exe")) {
@@ -188,7 +196,17 @@ function Invoke-Limpeza {
         }
     }
 
-    # ── 6. Lixeira ──────────────────────────────────────────────────────────
+    # ── 7. WinSxS ───────────────────────────────────────────────────────────
+    # Backups de atualizações antigas (chegou a 7 GB). Demora e precisa de admin, então
+    # não é medido na estimativa e fica de fora no modo -Silencioso. Falha com 0x800f0806
+    # se houver reinicialização pendente: é só reiniciar e rodar de novo.
+    if (-not $Silencioso) {
+        "`n== WinSxS =="
+        "            limpeza de componentes (DISM, pode levar vários minutos)"
+        if (-not $script:Seco) { Dism /Online /Cleanup-Image /StartComponentCleanup /NoRestart }
+    }
+
+    # ── 8. Lixeira ──────────────────────────────────────────────────────────
     # Fica de fora no modo -Silencioso: não é cache, e o que foi apagado sem querer ainda volta.
     if (-not $Silencioso) {
         "`n== Lixeira =="
@@ -196,7 +214,7 @@ function Invoke-Limpeza {
         if (-not $script:Seco) { Clear-RecycleBin -Force -ErrorAction SilentlyContinue }
     }
 
-    # ── 7. Inicialização automática ─────────────────────────────────────────
+    # ── 9. Inicialização automática ─────────────────────────────────────────
     # Desativa pelo mesmo mecanismo do Gerenciador de Tarefas (reversível por lá).
     # Vários desses apps se reativam sozinhos em atualizações, por isso fica aqui.
     "`n== Inicialização automática =="
@@ -310,12 +328,9 @@ if ($isAdmin) {
      - C:\ProgramData\NVIDIA\NGX (4,4 GB): modelos de DLSS usados pelos jogos.
      - C:\Windows\Installer e WinSxS manual: só via DISM, nunca apagar à mão.
 
-   DISM fora do script (de propósito)
-     - "dism /Online /Cleanup-Image /StartComponentCleanup" demora muito para 1–5 GB, e o
-       Windows já roda o mesmo sozinho pela tarefa agendada
-       \Microsoft\Windows\Servicing\StartComponentCleanup (com o PC ocioso).
-     - Se um dia quiser forçar, rode à mão num terminal de admin (falha com 0x800f0806
-       se houver reinicialização pendente).
+   DISM
+     - Entrou no script em 28/11/2026 (seção WinSxS): a tarefa agendada do Windows
+       (\Microsoft\Windows\Servicing\StartComponentCleanup) deixou acumular 7 GB.
 
    Pendente (decisão do usuário)
      - OneDrive (~9,5 GB) vs Nextcloud: OneDrive não é usado, ainda a analisar.

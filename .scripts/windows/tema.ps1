@@ -10,7 +10,8 @@
 
     O contorno do Gruvbox fica atrás das janelas, então vira o papel de parede: a imagem base com
     a moldura desenhada por cima. As janelas ficam dentro dele pelos gaps externos do GlazeWM.
-    O tema escolhido fica salvo e volta no próximo login (initSystem.ps1 chama "iniciar").
+    O tema escolhido fica salvo e "iniciar" sobe ele de novo. O login (initSystem.ps1) não usa
+    isso: abre o YASB direto.
 
 .EXAMPLE
     tema.ps1                  alterna entre catppuccin e gruvbox
@@ -36,7 +37,14 @@ function Get-Salvo([string]$Nome, [string]$Padrao) {
     $f = Join-Path $Estado $Nome
     if (Test-Path $f) { (Get-Content $f -Raw).Trim() } else { $Padrao }
 }
-function Set-Salvo([string]$Nome, [string]$Valor) { Set-Content (Join-Path $Estado $Nome) $Valor -NoNewline }
+# WriteAllText sobrescreve de uma vez: com Set-Content, duas execuções ao mesmo tempo
+# limpavam e depois anexavam, e o arquivo virava "catppuccincatppuccin".
+function Set-Salvo([string]$Nome, [string]$Valor) { [IO.File]::WriteAllText((Join-Path $Estado $Nome), $Valor) }
+# Tema salvo inválido volta para o Catppuccin, nunca cai no ramo do Gruvbox por engano.
+function Get-Ativo {
+    $t = Get-Salvo 'ativo' 'catppuccin'
+    if ($t -in 'catppuccin', 'gruvbox-escuro', 'gruvbox-claro') { $t } else { 'catppuccin' }
+}
 
 Add-Type -Namespace Win32 -Name Desktop -MemberDefinition @'
 [DllImport("user32.dll", CharSet = CharSet.Unicode)]
@@ -106,7 +114,7 @@ function Stop-Barras {
 }
 
 function Start-Tema([string]$Nome) {
-    $atual = Get-Salvo 'ativo' 'catppuccin'
+    $atual = Get-Ativo
     # o papel de parede do Catppuccin é o que estava em uso ao sair dele
     if ($atual -eq 'catppuccin' -and $Nome -ne 'catppuccin') {
         Set-Salvo 'wallpaper-catppuccin' (Get-ItemProperty 'HKCU:\Control Panel\Desktop').WallPaper
@@ -129,9 +137,9 @@ function Start-Tema([string]$Nome) {
 }
 
 switch ($Tema) {
-    'ativo'   { Get-Salvo 'ativo' 'catppuccin' }
-    'iniciar' { Start-Tema (Get-Salvo 'ativo' 'catppuccin') }
+    'ativo'   { Get-Ativo }
+    'iniciar' { Start-Tema (Get-Ativo) }
     'gruvbox' { Start-Tema 'gruvbox-escuro' }
-    ''        { Start-Tema $(if ((Get-Salvo 'ativo' 'catppuccin') -eq 'catppuccin') { 'gruvbox-escuro' } else { 'catppuccin' }) }
+    ''        { Start-Tema $(if ((Get-Ativo) -eq 'catppuccin') { 'gruvbox-escuro' } else { 'catppuccin' }) }
     default   { Start-Tema $Tema }
 }

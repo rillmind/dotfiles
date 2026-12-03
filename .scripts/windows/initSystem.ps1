@@ -4,8 +4,8 @@
 
 Start-Process syncthing -ArgumentList "--no-browser" -WindowStyle Hidden
 Start-Process -FilePath "C:\Program Files\glzr.io\GlazeWM\glazewm.exe"
-# Tema salvo (barra + papel de parede); hoje o Catppuccin, com o YASB.
-& "$PSScriptRoot\tema.ps1" iniciar | Out-Null
+# Barra: YASB direto (tema Catppuccin). O Gruvbox só sobe manualmente com "tema.ps1 gruvbox".
+Start-Process yasb
 Start-Process -FilePath "C:\Program Files (x86)\Thermal Control Center\tcc-g15.exe" -Verb RunAs
 
 # Preferências (NumLock etc.): silencioso, só pede UAC se algo de admin tiver sido revertido.
