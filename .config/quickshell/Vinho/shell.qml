@@ -112,7 +112,7 @@ ShellRoot {
     property string networkSsid: ""
     property int networkSignal: 0
     property string networkIp: ""
-    readonly property string networkIcon: networkType === "ethernet" ? "󰈀" : networkType !== "wifi" ? "󰤭"
+    readonly property string networkIcon: networkType === "ethernet" ? "" : networkType !== "wifi" ? "󰤭"
         : networkSignal >= 80 ? "󰤨" : networkSignal >= 60 ? "󰤥" : networkSignal >= 40 ? "󰤢" : networkSignal >= 20 ? "󰤟" : "󰤯"
     Process {
         id: netProc

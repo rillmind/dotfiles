@@ -445,7 +445,7 @@ Rectangle {
         Tile {
             target: "network"
             title: "REDE"
-            icon: rootCC.networkType === "wifi" ? rootCC.wifiIconFor(rootCC.networkSignal) : rootCC.networkType === "ethernet" ? "" : "󰤭"
+            icon: rootCC.networkType === "wifi" ? rootCC.wifiIconFor(rootCC.networkSignal) : rootCC.networkType === "ethernet" ? "" : "󰤭"
             value: rootCC.networkType === "wifi" ? rootCC.networkSsid : rootCC.networkType === "ethernet" ? "Ethernet" : "Desconectado"
             detail: rootCC.networkType === "wifi" ? "sinal " + rootCC.networkSignal + "%" : rootCC.networkType === "ethernet" ? rootCC.networkIp : "Sem conexão"
             danger: rootCC.networkType === "disconnected"

@@ -314,7 +314,7 @@ ShellRoot {
                     root.networkIcon = s >= 80 ? "󰤨" : s >= 60 ? "󰤥" : s >= 40 ? "󰤢" : s >= 20 ? "󰤟" : "󰤯"
                     root.networkTooltip = root.networkSsid || "Wi-Fi"
                 }
-                else if (root.networkType === "ethernet") { root.networkIcon = "󰈀"; root.networkTooltip = "Ethernet" }
+                else if (root.networkType === "ethernet") { root.networkIcon = ""; root.networkTooltip = "Ethernet" }
                 else { root.networkIcon = "󰤭"; root.networkTooltip = "Desconectado" }
             }
         }
@@ -551,7 +551,7 @@ ShellRoot {
         var h = barHover
         if (h === "net") {
             if (networkType === "wifi") return "󰤨  " + networkSsid + "  ·  sinal " + networkSignal + "%" + (networkIp ? "  ·  " + networkIp : "")
-            if (networkType === "ethernet") return "󰈀  Ethernet" + (networkIp ? "  ·  " + networkIp : "")
+            if (networkType === "ethernet") return "  Ethernet" + (networkIp ? "  ·  " + networkIp : "")
             return "󰤭  Sem conexão"
         }
         if (h === "vol") {
