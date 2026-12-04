@@ -37,6 +37,9 @@ window-padding-y = 0
 # não centraliza a sobra: com balance, ela vira uma faixa no topo e embaixo
 window-padding-balance = false
 
+# a folga da janela pega a cor da célula vizinha: a barra do tmux no topo (Gruvbox) chega até as bordas
+window-padding-color = extend
+
 # Cola texto e avisa o tmux, que cola imagem no Claude Code (ver ~/.scripts/linux/tmux-paste-image.sh)
 keybind = ctrl+shift+v=paste_from_clipboard
 keybind = chain=csi:9999~
