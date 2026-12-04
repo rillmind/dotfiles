@@ -1,0 +1,29 @@
+// .stignore da pasta "claude-config" do Syncthing — máquina: Windows
+// Fica em: %USERPROFILE%\.claude\.stignore
+// O Syncthing não sincroniza este arquivo: cada máquina tem a sua cópia (modelo em
+// ~/dotfiles/.config/syncthing/claude/). A regra que bate primeiro vale, então as exclusões vêm antes
+// das liberações, e o "*" no fim ignora todo o resto (credenciais, estado, conversas, cache).
+
+// lixo de sistema e de linguagem: (?d) deixa o Syncthing apagá-los se atrapalharem a remoção de uma pasta
+(?d)__pycache__
+(?d)*.pyc
+(?d).DS_Store
+(?d)Thumbs.db
+(?d)desktop.ini
+(?d)*.tmp
+(?d)*~
+
+// gerenciados pelo próprio Claude Code (vêm da conta do claude.ai) e a lixeira de skills
+/skills/synced
+/skills/.trash
+
+// o que vai para as 3 máquinas
+!/CLAUDE.md
+!/keybindings.json
+!/skills
+!/agents
+!/commands
+
+// todo o resto fica só nesta máquina: .credentials.json, settings.json (hooks com caminhos do
+// sistema), plugins/, projects/, history.jsonl, sessions/, cache/...
+*
