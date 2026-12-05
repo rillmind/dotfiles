@@ -53,3 +53,10 @@ name = "toml"
 language-servers = ["taplo"]
 formatter = { command = "taplo", args = ["fmt", "-"] }
 auto-format = true
+
+[[language]]
+name = "zig"
+# zls 0.16.x em ~/.local/bin: a versão do zls tem que acompanhar a do Zig (0.16 aqui)
+language-servers = ["zls"]
+formatter = { command = "zig", args = ["fmt", "--stdin"] }
+auto-format = true

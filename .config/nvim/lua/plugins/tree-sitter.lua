@@ -7,7 +7,7 @@ return {
     config = function()
       local ts = require("nvim-treesitter")
 
-      ts.install({ "go", "python", "javascript", "typescript", "tsx", "rust", "toml", "json" })
+      ts.install({ "go", "python", "javascript", "typescript", "tsx", "rust", "toml", "json", "zig" })
 
       local function enable(buf, lang)
         if not vim.api.nvim_buf_is_valid(buf) then

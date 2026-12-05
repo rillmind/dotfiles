@@ -22,6 +22,10 @@ bash ~/.scripts/linux/clean/UserCaches.sh
 
 bash ~/.scripts/linux/clean/DevCaches.sh
 
+# --- Seção 3.2: Binários do Cargo (pastas target/ dos projetos em ~/dev) ---
+
+bash ~/.scripts/linux/clean/CargoTargets.sh
+
 # --- Seção 4: Limpeza do Docker ---
 
 #bash ~/.scripts/linux/clean/Docker.sh

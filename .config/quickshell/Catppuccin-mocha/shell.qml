@@ -320,7 +320,7 @@ ShellRoot {
                     networkIcon=(s>=80?"󰤨":s>=60?"󰤥":s>=40?"󰤢":s>=20?"󰤟":"󰤯")+" "
                     networkTooltip=networkSsid||"Wi-Fi"
                 }
-                else if(networkType==="ethernet"){ networkIcon=" "; networkTooltip="Ethernet" }
+                else if(networkType==="ethernet"){ networkIcon=" "; networkTooltip="Ethernet" }
                 else { networkIcon="󰤭 "; networkTooltip="Desconectado" }
             }
         }
@@ -655,7 +655,7 @@ ShellRoot {
     function barTooltipText() {
         if (barHover === "net") {
             if (networkType === "wifi") return "󰤨  " + networkSsid + "  ·  sinal " + networkSignal + "%" + (networkIp ? "  ·  " + networkIp : "")
-            if (networkType === "ethernet") return "  Ethernet" + (networkIp ? "  ·  " + networkIp : "")
+            if (networkType === "ethernet") return "  Ethernet" + (networkIp ? "  ·  " + networkIp : "")
             return "󰤭  Sem conexão"
         }
         if (barHover === "vol") {

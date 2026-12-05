@@ -1,70 +1,44 @@
-ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
+# ~/.zshrc (link para ~/dotfiles/.zshrc)
+# Segredos e coisas só desta máquina ficam em ~/.zshrc.local, que não vai para o git.
 
+# ── Plugins (zinit) ──────────────────────────────────────────────────────────
+
+ZINIT_HOME="${XDG_DATA_HOME:-$HOME/.local/share}/zinit/zinit.git"
 if [ ! -d "$ZINIT_HOME" ]; then
-   mkdir -p "$(dirname $ZINIT_HOME)"
-   git clone https://github.com/zdharma-continuum/zinit.git "$ZINIT_HOME"
+  mkdir -p "$(dirname "$ZINIT_HOME")"
+  git clone https://github.com/zdharma-continuum/zinit.git "$ZINIT_HOME"
 fi
+source "$ZINIT_HOME/zinit.zsh"
 
-source "${ZINIT_HOME}/zinit.zsh"
+# completions antes do compinit; fzf-tab logo depois dele; syntax-highlighting por último
+zinit light zsh-users/zsh-completions
+autoload -Uz compinit && compinit
+zinit light Aloxaf/fzf-tab
+zinit light zsh-users/zsh-autosuggestions
+zinit light zsh-users/zsh-syntax-highlighting
 
-# Set up the prompt
+# ── Teclas ───────────────────────────────────────────────────────────────────
 
-autoload -Uz compinit
-compinit
-
-# Use emacs keybindings even if our EDITOR is set to vi
-
-bindkey -e
+bindkey -e                                  # estilo emacs, mesmo com EDITOR=vi
 bindkey '^p' history-search-backward
 bindkey '^n' history-search-forward
 
-# Keep 1000 lines of history within the shell and save it to ~/.zsh_history:
+# ── Histórico ────────────────────────────────────────────────────────────────
+
+HISTFILE=~/.zsh_history
 HISTSIZE=1000
 SAVEHIST=1000
-HISTFILE=~/.zsh_history
 HISTDUP=erase
-setopt appendhistory
-setopt sharehistory
-setopt hist_ignore_space
-setopt hist_ignore_all_dups
-setopt hist_save_no_dups
-setopt hist_find_no_dups
-setopt hist_ignore_dups
-setopt histignorealldups sharehistory
+setopt appendhistory sharehistory
+setopt hist_ignore_space hist_ignore_all_dups hist_ignore_dups hist_save_no_dups hist_find_no_dups
 
-# Use modern completion system
+# ── Completion ───────────────────────────────────────────────────────────────
 
-#eval "$($HOME/.local/bin/oh-my-posh init zsh --config ~/.config/oh-my-posh/oh-my-pure.omp.toml)"
 eval "$(dircolors -b)"
-eval "$(/home/linuxbrew/.linuxbrew/bin/zoxide init --cmd cd zsh)"
-eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
-eval "$(starship init zsh)"
-
-_capturar_ultimo_comando() {
-  ULTIMO_CMD="$1"
-}
-add-zsh-hook preexec _capturar_ultimo_comando
-
-_newline_apos_comando() {
-  if [[ -n "$STARSHIP_DURATION" ]]; then
-    case "$ULTIMO_CMD" in
-      clear|cls|c|/usr/bin/clear) ;;  # não faz nada nesses casos
-      *) print ;;
-    esac
-  fi
-}
-add-zsh-hook precmd _newline_apos_comando
-
-zinit light zsh-users/zsh-syntax-highlighting
-zinit light zsh-users/zsh-completions
-zinit light zsh-users/zsh-autosuggestions
-zinit light Aloxaf/fzf-tab
-
 zstyle ':completion:*' auto-description 'specify: %d'
 zstyle ':completion:*' completer _expand _complete _correct _approximate
 zstyle ':completion:*' format 'Completing %d'
 zstyle ':completion:*' group-name ''
-zstyle ':completion:*:default' list-colors ${(s.:.)LS_COLORS}
 zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 zstyle ':completion:*' list-prompt %SAt %p: Hit TAB for more, or the character to insert%s
 zstyle ':completion:*' matcher-list '' 'm:{a-z}={A-Z}' 'm:{a-zA-Z}={A-Za-z}' 'r:|[._-]=* r:|=* l:|=*'
@@ -77,152 +51,146 @@ zstyle ':completion:*:kill:*' command 'ps -u $USER -o pid,%cpu,tty,cputime,cmd'
 zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls --color $realpath'
 zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'ls --color $realpath'
 
-GOPATH=$HOME/go  PATH=$PATH:/usr/local/go/bin:$GOPATH/bin
-export PKG_CONFIG_PATH=/usr/lib64/pkgconfig:$PKG_CONFIG_PATH
-export GTK_THEME=Adwaita:dark
-export PATH=$PATH:/home/raul/.spicetify
-export PATH=$HOME/.local/bin:$PATH
-export PATH="$PATH:$HOME/go/bin"
-export PATH="$HOME/.local/share/bob/nvim-bin:$PATH"
+# ── Ambiente ─────────────────────────────────────────────────────────────────
+
 export EDITOR="$HOME/.local/bin/lvim"
-export PATH="$HOME/.bun/bin:$PATH"
-export PATH="$HOME/.asdf/shims:$PATH"
-export PATH="$HOME/../linuxbrew/.linuxbrew/bin/:$PATH"
 export BROWSER=app.zen_browser.zen
-export PATH="$HOME/.local/bin:$PATH"
-export ANDROID_HOME=$HOME/Android/Sdk
-export PATH=$PATH:$ANDROID_HOME/emulator
-export PATH=$PATH:$ANDROID_HOME/platform-tools
-export PATH=$PATH:$ANDROID_HOME/tools
-export PATH=$PATH:$ANDROID_HOME/tools/bin
-export PATH="$PATH:/home/raul/.local/bin"
-export PATH="/home/raul/arch/.cache/.bun/bin:$PATH"
-export PATH=/home/raul/arch/.opencode/bin:$PATH
+export GOPATH="$HOME/go"
+export ANDROID_HOME="$HOME/Android/Sdk"
 export NVM_DIR="$HOME/.nvm"
-export PATH=$HOME/.local/share/bob/nvim-bin:$HOME/.bun/bin:$HOME/.local/bin:$HOME/.asdf/shims:/home/linuxbrew/.linuxbrew/bin:/home/linuxbrew/.linuxbrew/sbin:/home/raul/raul/.bun/bin:/home/raul/.cargo/bin:/home/raul/.local/bin:/home/raul/.local/share/zinit/polaris/bin:/usr/local/bin:/usr/bin:/home/raul/.spicetify:/usr/local/go/bin:/home/raul/go/bin:/home/raul/.spicetify:/usr/local/go/bin:/home/raul/go/bin:/home/raul/go/bin
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+export PKG_CONFIG_PATH="/usr/lib64/pkgconfig:$PKG_CONFIG_PATH"
+# export GTK_THEME=Adwaita:dark  # desligado: passava por cima das cores do tema (gtk-4.0/gtk.css)
 
-# Comands
-nvibrant -v 600 >> ~/nohup.out
+eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 
-# Aliases
+# PATH: sem repetições (-U), na ordem de prioridade; pastas que não existem são descartadas
+typeset -U path
+path=(
+  "$HOME/.local/bin"
+  "$HOME/.opencode/bin"
+  "$HOME/.local/share/bob/nvim-bin"
+  "$HOME/.bun/bin"
+  "$HOME/.asdf/shims"
+  /home/linuxbrew/.linuxbrew/bin
+  /home/linuxbrew/.linuxbrew/sbin
+  "$HOME/.cargo/bin"
+  $path
+  "$HOME/.spicetify"
+  /usr/local/go/bin
+  "$GOPATH/bin"
+  "$ANDROID_HOME/emulator"
+  "$ANDROID_HOME/platform-tools"
+  "$ANDROID_HOME/tools"
+  "$ANDROID_HOME/tools/bin"
+)
+path=($^path(N-/))
 
+# ferramentas que se colocam no PATH sozinhas (node do nvm, deno)
+[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
+[ -s "$NVM_DIR/bash_completion" ] && . "$NVM_DIR/bash_completion"
+[ -s "$HOME/.deno/env" ] && . "$HOME/.deno/env"
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
+path=("$HOME/.local/bin" "$HOME/.deno/bin" $NVM_BIN $path)   # na frente: ~/.local/bin, deno e o node do nvm
+
+# ── Prompt e navegação ───────────────────────────────────────────────────────
+
+eval "$(starship init zsh)"
+eval "$(/home/linuxbrew/.linuxbrew/bin/zoxide init --cmd cd zsh)"
+
+# linha em branco depois da saída de cada comando (menos depois de limpar a tela)
+autoload -Uz add-zsh-hook
+_capturar_ultimo_comando() { ULTIMO_CMD="$1" }
+_newline_apos_comando() {
+  if [[ -n "$STARSHIP_DURATION" ]]; then
+    case "$ULTIMO_CMD" in
+      clear|cls|c|/usr/bin/clear) ;;
+      *) print ;;
+    esac
+  fi
+}
+add-zsh-hook preexec _capturar_ultimo_comando
+add-zsh-hook precmd _newline_apos_comando
+
+# ── Funções ──────────────────────────────────────────────────────────────────
+
+# git add + commit + push na main: gacp "mensagem"
 gacp() {
-  message="$1"
-  shift
-
-  git add -A && git commit -m "$message" && git push -u origin main
+  git add -A && git commit -m "$1" && git push -u origin main
 }
 
-#Tmux Aliases
-alias t="tmux"
-alias tn="tmux new -s"
-alias ta="tmux attach" # -t name
-alias tls="tmux ls"
-alias tsn="tmux kill-session -t"
-alias tsr="tmux kill-server"
+# cria a pasta (com as intermediárias) e entra nela: mdcd projetos/novo
+mdcd() {
+  if [ $# -ne 1 ]; then
+    echo "uso: mdcd <pasta>" >&2
+    return 1
+  fi
+  mkdir -p -- "$1" && cd -- "$1"
+}
 
-#Podman Aliases
-alias p="podman"
-alias pc="podman-compose"
+# ── Aliases ──────────────────────────────────────────────────────────────────
 
-#VSCodium Aliases
-alias codi="codium"
+# shell e terminal
+alias zsh='zsh -l'
+alias c='/usr/bin/clear'
+alias cls='/usr/bin/clear'
+alias ls='eza --icons --color always'
+alias ll='eza --icons --color always -l'
+alias lla='eza --icons --color always -la'
+alias lsa='eza --icons --color always -a'
+alias bat='bat --paging=always --color=always'
+alias fzf='fzf --preview="bat --color=always {}"'
+alias gdu='sudo gdu -c -H=false'
 
-#git Aliases
-alias g="git"
-alias gs="git status -s"
-alias ga="git add"
-alias gaa="git add -A"
-alias gc="git commit -m"
-alias gp="git push"
+# tmux
+alias t='tmux'
+alias tn='tmux new -s'
+alias ta='tmux attach'                      # -t nome
+alias tls='tmux ls'
+alias tsn='tmux kill-session -t'
+alias tsr='tmux kill-server'
 
-#asdf Aliases
-alias e='asdf exec'
+# git
+alias g='git'
+alias gs='git status -s'
+alias ga='git add'
+alias gaa='git add -A'
+alias gc='git commit -m'
+alias gp='git push'
 
-#apt Aliases
-alias sapt='sudo apt'
-alias apti='sudo apt install'
-alias aptu='sudo apt update && sudo apt upgrade'
-alias apts='sudo apt search'
+# editores
+alias l='~/.local/bin/lvim'
+alias lvim='~/.local/bin/lvim'
+alias codi='codium'
+alias helix='hx'
 
-#dnf Aliases
+# pacotes
+alias update='~/.scripts/linux/sysupdate.sh'
+alias up='~/.scripts/linux/sysupdate.sh -y'
 alias sdnf='sudo dnf'
 alias dnfs='sudo dnf search'
 alias dnfi='sudo dnf install'
 alias dnfr='sudo dnf remove'
 alias dnfu='sudo dnf upgrade && flatpak update && brew upgrade'
-
-#ls Aliases
-alias ls='eza --icons --color always'
-alias ll='eza --icons --color always -l'
-alias lla='eza --icons --color always -la'
-alias lsa='eza --icons --color always -a'
-
-#Lunarvim Aliases
-alias l='~/.local/bin/lvim'
-alias lvim='~/.local/bin/lvim'
-
-#clear Aliases
-alias cls='/usr/bin/clear'
-alias c='/usr/bin/clear'
-
-#bat Aliases
-alias bat='bat --paging=always --color=always'
-
-#fzf Aliases
-alias fzf='fzf --preview="bat --color=always {}'
-
-#yay Aliases
-alias yay='yay --color always'
-
-#scrot Aliases
-alias scrots='scrot -s | xsel -i -b'
-
-#conky Aliases
-alias conky='conky -c ~/.config/conky/mocha.conf'
-
-#Zellij Aliases
-alias z='zellij options --theme catppuccin-mocha --pane-frames false'
-
-#jetbrains-toolbox Aliases
-alias toolbox='jetbrains-toolbox'
-
-#distrobox Aliases
-alias arch='distrobox-enter -n arch --no-workdir -- /usr/bin/zsh'
-
-#brew Aliases
 alias b='brew'
 alias bi='brew install'
 alias bu='brew update && brew upgrade'
+alias uvpip='uv pip install --system --break-system-packages'
 
-#Helix Aliases
-alias helix='flatpak run com.helix_editor.Helix'
+# containers
+alias p='podman'
+alias pc='podman-compose'
+alias arch='distrobox-enter -n arch --no-workdir -- /usr/bin/zsh'
 
-#Update all package-managers Aliase
-alias update='sudo dnf upgrade && flatpak update && brew upgrade && cargo install cargo-update && cargo install-update -a && uv tool upgrade --all && sudo dnf remove --oldinstallonly --setopt installonly_limit=2'
-alias up='sudo dnf upgrade && flatpak update && brew upgrade && cargo install cargo-update && cargo install-update -a && uv tool upgrade --all && sudo dnf remove --oldinstallonly --setopt installonly_limit=2'
+# ai-memory
+alias ai='ai-memory'
+alias air='ai-memory run'
+alias aic='ai-memory run claude'
+alias aioc='ai-memory run opencode'
 
-#Walker Aliases
-alias walker="walker --gapplication-service"
+# ── Ao abrir o terminal ──────────────────────────────────────────────────────
 
-#ZSH Aliases
-alias zsh="zsh -l"
+nvibrant -v 600 >> ~/nohup.out
 
-#GDU Aliases
-alias gdu="sudo gdu -c -H=false"
+# ── Só desta máquina (segredos, chaves de API) ───────────────────────────────
 
-#UV pip install Aliases
-alias uvpip="uv pip install --system --break-system-packages"
-
-# sources
-# source <(kubectl completion zsh)
-source ~/.config/antigen.zsh
-[ -s "/home/raul/.bun/_bun" ] && source "/home/raul/.bun/_bun"
-
-#/bin/clear
-
-# opencode
-export PATH=/home/raul/.opencode/bin:$PATH
-. "/home/raul/.deno/env"
+[ -f ~/.zshrc.local ] && source ~/.zshrc.local

@@ -29,14 +29,24 @@ cursor-style-blink = true
 
 adjust-cell-width = 0
 
-# esquerda,direita (em pontos): folga à direita parecida com o respiro que a barra lateral do tmux deixa (14 px)
+# esquerda,direita em pontos (aqui 1 px e 10 px): a folga à direita acompanha o respiro de 14 px que a
+# divisória da barra lateral do tmux deixa à esquerda do texto; a sobra de células soma à direita
 window-padding-x = 1,8
+window-padding-y = 0
 
+# não centraliza a sobra: com balance, ela vira uma faixa no topo e embaixo
 window-padding-balance = false
+
+# a folga da janela pega a cor da célula vizinha: a barra do tmux no topo (Gruvbox) chega até as bordas
+window-padding-color = extend
 
 # Cola texto e avisa o tmux, que cola imagem no Claude Code (ver ~/.scripts/linux/tmux-paste-image.sh)
 keybind = ctrl+shift+v=paste_from_clipboard
 keybind = chain=csi:9999~
+
+# Ctrl+Tab e Ctrl+Shift+Tab ficam para o tmux trocar de aba (o Ghostty usaria para as abas dele)
+keybind = ctrl+tab=unbind
+keybind = ctrl+shift+tab=unbind
 
 # This template file has been automatically created at the following
 # path since Ghostty couldn't find any existing config files on your system:

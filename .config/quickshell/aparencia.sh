@@ -69,6 +69,9 @@ aplicar() {
     # ── estado (os links tema-ativo dos apps apontam para cá) ──
     echo "$p" > "$AP/paleta"
     echo "theme = $ghostty" > "$AP/ghostty"
+    # Gruvbox (barra do tmux no topo): 4 px dos dois lados; na janela de 1856 px a grade fecha certinho
+    # (132 colunas) e os quadrados das pontas ficam com a mesma folga até a borda
+    case "$p" in gruvbox-*) echo "window-padding-x = 3" >> "$AP/ghostty" ;; esac
     ln -sfn "$CFG/zathura/$zathura" "$AP/zathura"
     ln -sfn "$btop" "$AP/btop.theme"
     ln -sfn "$CFG/yazi/temas/$p.toml" "$AP/yazi.toml"
