@@ -148,7 +148,6 @@ alias ta='tmux attach'                      # -t nome
 alias tls='tmux ls'
 alias tsn='tmux kill-session -t'
 alias tsr='tmux kill-server'
-alias z='zellij options --theme catppuccin-mocha --pane-frames false'
 
 # git
 alias g='git'
@@ -162,8 +161,7 @@ alias gp='git push'
 alias l='~/.local/bin/lvim'
 alias lvim='~/.local/bin/lvim'
 alias codi='codium'
-alias helix='flatpak run com.helix_editor.Helix'
-alias toolbox='jetbrains-toolbox'
+alias helix='hx'
 
 # pacotes
 alias update='~/.scripts/linux/sysupdate.sh'
@@ -176,13 +174,7 @@ alias dnfu='sudo dnf upgrade && flatpak update && brew upgrade'
 alias b='brew'
 alias bi='brew install'
 alias bu='brew update && brew upgrade'
-alias sapt='sudo apt'
-alias apti='sudo apt install'
-alias aptu='sudo apt update && sudo apt upgrade'
-alias apts='sudo apt search'
-alias yay='yay --color always'
 alias uvpip='uv pip install --system --break-system-packages'
-alias e='asdf exec'
 
 # containers
 alias p='podman'
@@ -194,11 +186,6 @@ alias ai='ai-memory'
 alias air='ai-memory run'
 alias aic='ai-memory run claude'
 alias aioc='ai-memory run opencode'
-
-# outros apps
-alias walker='walker --gapplication-service'
-alias conky='conky -c ~/.config/conky/mocha.conf'
-alias scrots='scrot -s | xsel -i -b'
 
 # ── Ao abrir o terminal ──────────────────────────────────────────────────────
 
