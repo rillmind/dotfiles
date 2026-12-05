@@ -213,7 +213,7 @@ keybindings:
     bindings: ["alt+shift+w"]
 
   # Launch Terminal
-  - commands: ["shell-exec %ProgramFiles%/WezTerm/wezterm-gui.exe"]
+  - commands: ["shell-exec wt"]
     bindings: ["alt+enter"]
 
   # Workspace Navigation
