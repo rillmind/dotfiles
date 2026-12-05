@@ -105,7 +105,25 @@ return {
         },
       }
 
+      -- Zig: zls do sistema (~/.local/bin), não do Mason. A versão do zls tem que ser a mesma
+      -- do Zig (0.16 aqui), e o Mason instalaria a mais nova. Formata com zig fmt ao salvar.
+      local zls = vim.fn.expand("~/.local/bin/zls")
+      vim.lsp.config.zls = {
+        capabilities = capabilities,
+        cmd = { vim.fn.executable(zls) == 1 and zls or "zls" },
+        on_attach = function(_, bufnr)
+          vim.api.nvim_create_autocmd("BufWritePre", {
+            group = vim.api.nvim_create_augroup("ZigFormat" .. bufnr, { clear = true }),
+            buffer = bufnr,
+            callback = function()
+              vim.lsp.buf.format({ bufnr = bufnr, name = "zls" })
+            end,
+          })
+        end,
+      }
+
       vim.lsp.enable({
+        "zls",
         "lua_ls",
         "pyright",
         "ts_ls",
