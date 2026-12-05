@@ -44,6 +44,10 @@ window-padding-color = extend
 keybind = ctrl+shift+v=paste_from_clipboard
 keybind = chain=csi:9999~
 
+# Ctrl+Tab e Ctrl+Shift+Tab ficam para o tmux trocar de aba (o Ghostty usaria para as abas dele)
+keybind = ctrl+tab=unbind
+keybind = ctrl+shift+tab=unbind
+
 # This template file has been automatically created at the following
 # path since Ghostty couldn't find any existing config files on your system:
 #
