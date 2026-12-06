@@ -328,6 +328,14 @@ hl.bind(mainMod .. " + CTRL + right", hl.dsp.focus({ workspace = "e+1" }))
 ---- WINDOW RULES -------
 -------------------------
 
+-- Janela ocupando a tela inteira (SUPER+F, maximizada) fica com a borda rosa (Catppuccin pink).
+-- No fullscreen de verdade (SUPER+SHIFT+F) o Hyprland não desenha borda.
+hl.window_rule({
+  name         = "borda-tela-inteira",
+  match        = { fullscreen = true },
+  border_color = "rgb(f5c2e7)",
+})
+
 -- Regras que estavam comentadas no config antigo:
 -- hl.window_rule({ match = { class = "^(pavucontrol)$" }, float = true, max_size = "600 800", center = true })
 -- hl.window_rule({ match = { class = "^(libreoffice)$" }, tile = true })
