@@ -102,6 +102,7 @@ hl.config({
   cursor = {
     no_hardware_cursors = true,
     no_warps            = true,   -- o cursor não pula para a janela focada pelo teclado
+    hide_on_key_press   = true,   -- some ao digitar e volta quando o mouse se mexe
   },
 
   binds = {
