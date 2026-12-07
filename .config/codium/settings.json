@@ -98,6 +98,11 @@
       "before": ["<up>"],
       "after": ["g", "k"],
     },
+    {
+      // K mostra o tipo e a documentação (o mesmo popup do mouse), igual ao nvim; gh também funciona
+      "before": ["K"],
+      "commands": ["editor.action.showHover"],
+    },
   ],
   "vim.visualModeKeyBindingsNonRecursive": [
     {
