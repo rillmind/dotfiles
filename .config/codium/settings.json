@@ -1,6 +1,6 @@
 {
   "explorer.compactFolders": false,
-  "window.titleBarStyle": "custom",
+  "window.titleBarStyle": "native",
   "editor.tabSize": 2,
   "editor.insertSpaces": true,
   "workbench.colorTheme": "Catppuccin Mocha",
@@ -167,7 +167,7 @@
   "workbench.activityBar.location": "hidden",
   "workbench.editor.showTabs": "multiple",
   "workbench.statusBar.visible": false,
-  "window.menuBarVisibility": "compact",
+  "window.menuBarVisibility": "toggle",
   "workbench.browser.showInTitleBar": false,
   "workbench.editor.editorActionsLocation": "hidden",
   "workbench.sideBar.location": "right",
