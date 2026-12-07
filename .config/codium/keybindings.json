@@ -40,7 +40,7 @@
     "command": "workbench.action.lastEditorInGroup",
   },
   {
-    "key": "alt+q",
+    "key": "ctrl+q",
     "command": "workbench.action.closeActiveEditor",
   },
   {
@@ -61,10 +61,6 @@
     "key": "ctrl+i",
     "command": "inlineChat.start",
     "when": "editorFocus",
-  },
-  {
-    "key": "ctrl+t",
-    "command": "workbench.action.terminal.toggleTerminal",
   },
   {
     "key": "ctrl+'",
@@ -99,5 +95,53 @@
   {
     "key": "ctrl+b",
     "command": "-workbench.action.toggleSidebarVisibility",
+  },
+  {
+    "key": "ctrl+q",
+    "command": "-workbench.action.quit",
+  },
+  {
+    "key": "ctrl+t",
+    "command": "-workbench.action.browser.newTab",
+    "when": "activeEditor == 'workbench.editor.browser'",
+  },
+  {
+    "key": "ctrl+t",
+    "command": "-workbench.action.showAllSymbols",
+  },
+  {
+    "key": "ctrl+t",
+    "command": "-extension.vim_ctrl+t",
+    "when": "editorTextFocus && vim.active && vim.use<C-t> && !inDebugRepl",
+  },
+  {
+    "key": "ctrl+t",
+    "command": "workbench.action.terminal.new",
+  },
+  {
+    "key": "ctrl+q",
+    "command": "-extension.vim_winCtrlQ",
+    "when": "editorTextFocus && vim.active && vim.use<C-q> && !inDebugRepl",
+  },
+  {
+    "key": "ctrl+w",
+    "command": "-workbench.action.closeActiveEditor",
+  },
+  {
+    "key": "ctrl+alt+q",
+    "command": "workbench.action.closeOtherEditors",
+  },
+  {
+    "key": "ctrl+alt+q",
+    "command": "-list.toggleKeyboardNavigation",
+    "when": "listFocus && listSupportsKeyboardNavigation && !inputFocus",
+  },
+  {
+    "key": "ctrl+k ctrl+w",
+    "command": "-workbench.action.closeAllEditors",
+  },
+  {
+    "key": "ctrl+shift+alt+q",
+    "command": "workbench.action.closeAllEditors",
   },
 ]

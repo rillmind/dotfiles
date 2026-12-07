@@ -12,6 +12,7 @@
     "editor.defaultFormatter": "vscode.html-language-features",
   },
   "editor.cursorStyle": "block-outline",
+  "editor.cursorBlinking": "solid",
   "editor.formatOnSave": true,
   "workbench.settings.editor": "json",
   "telemetry.feedback.enabled": false,
@@ -90,79 +91,89 @@
   "git.openRepositoryInParentFolders": "never",
   "terminal.external.linuxExec": "/bin/zsh",
   "workbench.productIconTheme": "icons-carbon",
-  "workbench.sideBar.location": "right",
   "window.commandCenter": false,
   "workbench.layoutControl.enabled": false,
-  "window.menuBarVisibility": "hidden",
   "[typescript]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode",
   },
   "[typescriptreact]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode",
   },
-  "window.zoomLevel": 2,
   "window.zoomPerWindow": false,
   "mdb.mcp.server": "autoStartEnabled",
   "http.systemCertificatesNode": true,
   "geminicodeassist.inlineSuggestions.enableAuto": false,
   "diffEditor.codeLens": true,
   "terminal.integrated.profiles.linux": {
-  "host-shell": {
-    "path": "flatpak-spawn",
-    "args": ["--host", "--env=TERM=xterm-256color", "zsh"]
-  }
+    "host-shell": {
+      "path": "flatpak-spawn",
+      "args": ["--host", "--env=TERM=xterm-256color", "zsh"],
+    },
   },
   "terminal.integrated.defaultProfile.linux": "host-shell",
   "vim.normalModeKeyBindingsNonRecursive": [
-  {
-    "before": ["j"],
-    "after": ["g", "j"]
-  },
-  {
-    "before": ["k"],
-    "after": ["g", "k"]
-  },
-  {
-    "before": ["$"],
-    "after": ["g", "$"]
-  },
-  {
-    "before": ["0"],
-    "after": ["g", "0"]
-  },
-  {
-    "before": ["<down>"],
-    "after": ["g", "j"]
-  },
-  {
-    "before": ["<up>"],
-    "after": ["g", "k"]
-  }
-],
-"vim.visualModeKeyBindingsNonRecursive": [
-  {
-    "before": ["j"],
-    "after": ["g", "j"]
-  },
-  {
-    "before": ["k"],
-    "after": ["g", "k"]
-  },
-  {
-    "before": ["$"],
-    "after": ["g", "$"]
-  },
-  {
-    "before": ["0"],
-    "after": ["g", "0"]
-  },
-  {
-    "before": ["<down>"],
-    "after": ["g", "j"]
-  },
-  {
-    "before": ["<up>"],
-    "after": ["g", "k"]
-  }
-]
+    {
+      "before": ["j"],
+      "after": ["g", "j"],
+    },
+    {
+      "before": ["k"],
+      "after": ["g", "k"],
+    },
+    {
+      "before": ["$"],
+      "after": ["g", "$"],
+    },
+    {
+      "before": ["0"],
+      "after": ["g", "0"],
+    },
+    {
+      "before": ["<down>"],
+      "after": ["g", "j"],
+    },
+    {
+      "before": ["<up>"],
+      "after": ["g", "k"],
+    },
+  ],
+  "vim.visualModeKeyBindingsNonRecursive": [
+    {
+      "before": ["j"],
+      "after": ["g", "j"],
+    },
+    {
+      "before": ["k"],
+      "after": ["g", "k"],
+    },
+    {
+      "before": ["$"],
+      "after": ["g", "$"],
+    },
+    {
+      "before": ["0"],
+      "after": ["g", "0"],
+    },
+    {
+      "before": ["<down>"],
+      "after": ["g", "j"],
+    },
+    {
+      "before": ["<up>"],
+      "after": ["g", "k"],
+    },
+  ],
+  "window.zoomLevel": 2,
+  "workbench.activityBar.location": "hidden",
+  "workbench.editor.showTabs": "multiple",
+  "workbench.statusBar.visible": false,
+  "window.menuBarVisibility": "compact",
+  "workbench.browser.showInTitleBar": false,
+  "workbench.editor.editorActionsLocation": "hidden",
+  "workbench.sideBar.location": "right",
+  "window.customTitleBarVisibility": "never",
+  "zig.zls.enabled": "on",
+  "terminal.integrated.initialHint": false,
+  "editor.scrollbar.horizontal": "hidden",
+  "editor.scrollbar.vertical": "hidden",
 }
