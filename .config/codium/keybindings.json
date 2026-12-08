@@ -128,7 +128,7 @@
     "command": "-workbench.action.closeActiveEditor",
   },
   {
-    "key": "ctrl+alt+q",
+    "key": "ctrl+shift+q",
     "command": "workbench.action.closeOtherEditors",
   },
   {
@@ -144,4 +144,132 @@
     "key": "ctrl+shift+alt+q",
     "command": "workbench.action.closeAllEditors",
   },
+  {
+    "key": "ctrl+n",
+    "command": "-workbench.action.chat.newChat",
+    "when": "chatIsEnabled && inChat && !inChatEditor && chatLocation == 'panel'",
+  },
+  {
+    "key": "ctrl+n",
+    "command": "-workbench.action.openChat",
+    "when": "chatIsEnabled && inChat && inChatEditor",
+  },
+  {
+    "key": "ctrl+n",
+    "command": "-workbench.action.files.newUntitledFile",
+  },
+  {
+    "key": "ctrl+n",
+    "command": "-markdown.editor.cursorDown",
+    "when": "false",
+  },
+  {
+    "key": "ctrl+n",
+    "command": "-extension.vim_ctrl+n",
+    "when": "editorTextFocus && vim.active && vim.use<C-n> && !inDebugRepl || vim.active && vim.use<C-n> && !inDebugRepl && vim.mode == 'CommandlineInProgress' || vim.active && vim.use<C-n> && !inDebugRepl && vim.mode == 'SearchInProgressMode'",
+  },
+  {
+    "key": "ctrl+n",
+    "command": "-chatEditor.action.undoHunk",
+    "when": "chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && notebookCellListFocused && !chatEdits.isCurrentlyBeingModified",
+  },
+  {
+    "key": "ctrl+w",
+    "command": "-workbench.action.terminal.killEditor",
+    "when": "terminalEditorFocus && terminalFocus && terminalHasBeenCreated || terminalEditorFocus && terminalFocus && terminalProcessSupported",
+  },
+  {
+    "key": "ctrl+alt+q",
+    "command": "workbench.action.terminal.kill",
+  },
+  {
+    "key": "ctrl+alt+1",
+    "command": "workbench.action.terminal.focusAtIndex1",
+  },
+  {
+    "key": "ctrl+alt+2",
+    "command": "workbench.action.terminal.focusAtIndex2",
+  },
+  {
+    "key": "ctrl+alt+3",
+    "command": "workbench.action.terminal.focusAtIndex3",
+  },
+  {
+    "key": "ctrl+alt+4",
+    "command": "workbench.action.terminal.focusAtIndex4",
+  },
+  {
+    "key": "ctrl+alt+5",
+    "command": "workbench.action.terminal.focusAtIndex5",
+  },
+  {
+    "key": "ctrl+shift+5",
+    "command": "-workbench.action.terminal.split",
+    "when": "terminalFocus && terminalProcessSupported || terminalFocus && terminalWebExtensionContributedProfile",
+  },
+  {
+    "key": "ctrl+shift+5",
+    "command": "-workbench.action.terminal.splitActiveTab",
+    "when": "terminalProcessSupported && terminalTabsFocus",
+  },
+  {
+    "key": "ctrl+alt+s",
+    "command": "-mdb.runSelectedPlaygroundBlocks",
+    "when": "mdb.isPlayground",
+  },
+  {
+    "key": "ctrl+k ctrl+alt+s",
+    "command": "-git.stageSelectedRanges",
+    "when": "editorTextFocus && !operationInProgress && resourceScheme == 'file'",
+  },
+  {
+    "key": "ctrl+alt+s",
+    "command": "workbench.action.terminal.split",
+  },
+  {
+    "key": "ctrl+l",
+    "command": "workbench.action.quickOpen",
+  },
+  {
+    "key": "ctrl+p",
+    "command": "-workbench.action.quickOpen",
+  },
+  {
+    "key": "ctrl+l",
+    "command": "-workbench.action.browser.focusUrlInput",
+    "when": "activeEditor == 'workbench.editor.browser'",
+  },
+  {
+    "key": "ctrl+l",
+    "command": "-workbench.action.chat.newChat",
+    "when": "chatIsEnabled && inChat && !inChatEditor && chatLocation == 'panel'",
+  },
+  {
+    "key": "ctrl+l",
+    "command": "-expandLineSelection",
+    "when": "textInputFocus",
+  },
+  {
+    "key": "ctrl+l",
+    "command": "-notebook.centerActiveCell",
+    "when": "notebookEditorFocused",
+  },
+  {
+    "key": "ctrl+l",
+    "command": "-extension.vim_navigateCtrlL",
+    "when": "editorTextFocus && vim.active && vim.use<C-l> && !inDebugRepl",
+  },
+  // Ctrl+N desce e Ctrl+P sobe nas listas que abrem na tela
+  // busca rápida, paleta de comandos e afins
+  { "key": "ctrl+n", "command": "workbench.action.quickOpenSelectNext", "when": "inQuickOpen" },
+  { "key": "ctrl+p", "command": "workbench.action.quickOpenSelectPrevious", "when": "inQuickOpen" },
+  // autocompletar
+  { "key": "ctrl+n", "command": "selectNextSuggestion", "when": "suggestWidgetVisible && textInputFocus" },
+  { "key": "ctrl+p", "command": "selectPrevSuggestion", "when": "suggestWidgetVisible && textInputFocus" },
+  // correções rápidas (Ctrl+.)
+  { "key": "ctrl+n", "command": "selectNextCodeAction", "when": "codeActionMenuVisible" },
+  { "key": "ctrl+p", "command": "selectPrevCodeAction", "when": "codeActionMenuVisible" },
+  // variações de parâmetros de uma função
+  { "key": "ctrl+n", "command": "showNextParameterHint", "when": "editorFocus && parameterHintsMultipleSignatures && parameterHintsVisible" },
+  { "key": "ctrl+p", "command": "showPrevParameterHint", "when": "editorFocus && parameterHintsMultipleSignatures && parameterHintsVisible" },
 ]
