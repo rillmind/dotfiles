@@ -197,6 +197,8 @@
     "context": "Terminal",
     "bindings": {
       "ctrl-'": "terminal_panel::Toggle",
+      "ctrl-o": "terminal::ToggleViMode",
+      "ctrl-t": "workspace::NewTerminal",
     },
   },
 

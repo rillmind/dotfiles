@@ -1,7 +1,15 @@
 {
+  "debugger": {
+    "button": false,
+  },
   "format_on_save": "on",
   "cli_default_open_behavior": "new_window",
+  // Aparência minimalista, igual ao VSCodium: sem barra de título, sem barra de status, sem barras
+  // de rolagem e sem botões na barra de ferramentas. Só visual; nada de comportamento muda.
+  // Sem a decoração do Zed: no Hyprland a janela fica sem barra nenhuma (precisa reiniciar o Zed)
+  "window_decorations": "server",
   "title_bar": {
+    "show": "never",
     "show_branch_status_icon": true,
     "show_branch_name": true,
     "show_project_items": true,
@@ -22,7 +30,7 @@
   "icon_theme": {
     "mode": "light",
     "light": "Catppuccin Mocha",
-    "dark": "Catppuccin Mocha"
+    "dark": "Catppuccin Mocha",
   },
   "telemetry": {
     "metrics": false,
@@ -32,9 +40,26 @@
   "buffer_font_family": "JetBrainsMono Nerd Font",
   "buffer_font_size": 21,
   "theme": {
-    "mode": "system",
+    "mode": "dark",
     "light": "One Light",
-    "dark": "Vinho"
+    "dark": "Catppuccin Mocha",
+  },
+  // cursor contornado e sem piscar, como no VSCodium (no modo normal do vim ele continua bloco)
+  "cursor_shape": "hollow",
+  "cursor_blink": false,
+  "scrollbar": {
+    "show": "never",
+  },
+  "minimap": {
+    "show": "never",
+  },
+  // barra de ferramentas do editor (embaixo das abas) desligada: sem caminho do arquivo e sem botões
+  "toolbar": {
+    "breadcrumbs": false,
+    "quick_actions": false,
+    "selections_menu": false,
+    "agent_review": false,
+    "code_actions": false,
   },
   "tab_bar": {
     "show": true,
@@ -79,16 +104,16 @@
       "settings": {
         "typescript": {
           "updateImportsOnFileMove": {
-            "enabled": "always"
-          }
+            "enabled": "always",
+          },
         },
         "javascript": {
           "updateImportsOnFileMove": {
-            "enabled": "always"
-          }
-        }
+            "enabled": "always",
+          },
+        },
       },
-      "enable_lsp_tasks": true
+      "enable_lsp_tasks": true,
     },
     "gopls": {
       "initialization_options": {
@@ -107,5 +132,14 @@
   "auto_install_extensions": {
     "catppuccin": true,
     "catppuccin-icons": true,
+  },
+  "status_bar": {
+    "experimental.show": false,
+    "show_active_file": false,
+    "active_language_button": true,
+    "cursor_position_button": false,
+    "line_endings_button": false,
+    "active_encoding_button": "non_utf8",
+    "pending_keystrokes_indicator": false,
   },
 }
