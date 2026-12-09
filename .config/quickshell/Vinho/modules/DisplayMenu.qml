@@ -2,8 +2,8 @@ import QtQuick
 import QtQuick.Layouts
 import "."
 
-// DisplayMenu.qml – submenu de imagem do ControlCenter: ativar/desativar cada monitor conectado e
-// escolher resolução, FPS e escala. A lógica fica no DisplayManager, recebido em `manager`.
+// DisplayMenu.qml – submenu de imagem do ControlCenter: ativar/desativar cada monitor conectado,
+// duplicar outra tela nele e escolher resolução, FPS e escala. A lógica fica no DisplayManager, recebido em `manager`.
 ColumnLayout {
     id: menu
     property var manager: null
@@ -67,7 +67,10 @@ ColumnLayout {
             required property var modelData
             readonly property var mon: modelData
             // só o último monitor ativo não pode ser desligado
-            readonly property bool locked: !mon.disabled && menu.manager.activeCount <= 1
+            readonly property bool locked: !mon.disabled && !mon.mirrorOf && menu.manager.activeCount <= 1
+            readonly property var mirrorSources: menu.manager.mirrorSourcesFor(mon)
+            // resolução, FPS e escala só fazem sentido em uma tela própria
+            readonly property bool ownImage: !mon.disabled && !mon.mirrorOf
             property string selRes: mon.currentRes
             property string selRate: mon.currentRate
             property real selScale: mon.raw.scale
@@ -127,9 +130,30 @@ ColumnLayout {
                 font.family: menu.fontFamily; font.pixelSize: 10
             }
 
-            Label { visible: !card.mon.disabled && card.mon.modes.length > 0; text: "RESOLUÇÃO" }
+            Label { visible: card.mirrorSources.length > 0; text: "IMAGEM" }
             Flow {
-                visible: !card.mon.disabled
+                visible: card.mirrorSources.length > 0
+                Layout.fillWidth: true
+                spacing: 4
+                Chip {
+                    label: "Tela própria"
+                    selected: !card.mon.mirrorOf
+                    onClicked: menu.manager.setMirror(card.mon.name, "")
+                }
+                Repeater {
+                    model: card.mirrorSources
+                    Chip {
+                        required property var modelData
+                        label: "Duplicar " + modelData
+                        selected: card.mon.mirrorOf === modelData
+                        onClicked: menu.manager.setMirror(card.mon.name, modelData)
+                    }
+                }
+            }
+
+            Label { visible: card.ownImage && card.mon.modes.length > 0; text: "RESOLUÇÃO" }
+            Flow {
+                visible: card.ownImage
                 Layout.fillWidth: true
                 spacing: 4
                 Repeater {
@@ -148,9 +172,9 @@ ColumnLayout {
                 }
             }
 
-            Label { visible: !card.mon.disabled && !!card.selMode; text: "FPS" }
+            Label { visible: card.ownImage && !!card.selMode; text: "FPS" }
             Flow {
-                visible: !card.mon.disabled && !!card.selMode
+                visible: card.ownImage && !!card.selMode
                 Layout.fillWidth: true
                 spacing: 4
                 Repeater {
@@ -165,13 +189,13 @@ ColumnLayout {
             }
 
             Label {
-                visible: !card.mon.disabled
+                visible: card.ownImage
                 // a escala em uso pode não estar entre as opções, como a 1.33 das regras do Hyprland
                 text: "ESCALA" + (menu.manager.scaleOptionsFor(card.mon.currentRes).some(s => menu.manager.sameScale(s, card.mon.raw.scale))
                                   ? "" : " · ATUAL " + menu.manager.formatScale(card.mon.raw.scale))
             }
             Flow {
-                visible: !card.mon.disabled
+                visible: card.ownImage
                 Layout.fillWidth: true
                 spacing: 4
                 Repeater {
@@ -188,7 +212,7 @@ ColumnLayout {
             // barra de 1 a 3: só para em escalas limpas da resolução escolhida, então não gera aviso.
             // No fim dela, a limpa mais próxima pode passar de 3, como a 3.2 de 2560x1440.
             RowLayout {
-                visible: !card.mon.disabled
+                visible: card.ownImage
                 Layout.fillWidth: true
                 spacing: 10
                 Item {
@@ -234,7 +258,7 @@ ColumnLayout {
             }
 
             Rectangle {
-                visible: !card.mon.disabled && card.changed
+                visible: card.ownImage && card.changed
                 Layout.fillWidth: true
                 implicitHeight: 30; radius: 0
                 color: menu.colMauve

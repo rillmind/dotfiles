@@ -6,15 +6,16 @@ import Quickshell.Hyprland
 import Quickshell.Wayland
 import "."
 
-// DisplayManager.qml – lista os monitores do Hyprland e aplica ativar/desativar, resolução, FPS e escala.
+// DisplayManager.qml – lista os monitores do Hyprland e aplica ativar/desativar, duplicar, resolução, FPS e escala.
 // Vive no shell.qml (e não no ControlCenter) para sobreviver quando a tela do painel some ou muda.
 //
 // Toda mudança pede confirmação: sem resposta em 15 s ela é desfeita, porque um modo sem sinal
 // deixaria a tela preta. Ao confirmar, a escolha é salva em ~/.local/state/hypr/monitors.lua,
 // que o hyprland.lua carrega depois das próprias regras. Apague esse arquivo para voltar às
-// regras do hyprland.lua.
+// regras do hyprland.lua. Duplicar a tela é a exceção: vale só para a sessão e não é salvo, para o
+// monitor voltar ao normal sozinho depois de uma apresentação (hyprctl reload também desfaz).
 //
-// Também responde por IPC: quickshell ipc call monitors <menu|closeMenu|setMode|setScale|setEnabled|keep|revert>
+// Também responde por IPC: quickshell ipc call monitors <menu|closeMenu|setMode|setScale|setEnabled|setMirror|keep|revert>
 Scope {
     id: mgr
     property string fontFamily: "JetBrainsMono Nerd Font"
@@ -25,9 +26,11 @@ Scope {
     property color colMauve: Theme.accent
     property color colBase: Theme.bg
 
-    // [{ name, description, disabled, width, height, currentRes, currentRate, modes: [{ res, rates }], raw }]
+    // [{ name, description, disabled, mirrorOf, width, height, currentRes, currentRate, modes: [{ res, rates }], raw }]
+    // mirrorOf: nome do monitor duplicado, ou "" se a tela é própria
     property var monitors: []
-    readonly property int activeCount: monitors.filter(m => !m.disabled).length
+    // um monitor que só duplica outro não conta: sem a tela de origem ele não mostra nada
+    readonly property int activeCount: monitors.filter(m => !m.disabled && !m.mirrorOf).length
     property string errorText: ""
     property var pending: null       // { next, prev, summary }: mudança aguardando confirmação
     property int countdown: 0
@@ -46,6 +49,8 @@ Scope {
             if (m) mgr.setMode(name, m.currentRes, m.currentRate, scale)
         }
         function setEnabled(name: string, on: bool): void { mgr.setEnabled(name, on) }
+        // source vazio volta a ser uma tela própria
+        function setMirror(name: string, source: string): void { mgr.setMirror(name, source) }
         function keep(): void { mgr.keep() }
         function revert(): void { mgr.revert() }
     }
@@ -57,7 +62,10 @@ Scope {
         command: ["hyprctl", "monitors", "all", "-j"]
         stdout: StdioCollector {
             onStreamFinished: {
-                try { mgr.monitors = JSON.parse(text).map(mgr.parseMonitor) }
+                try {
+                    var raw = JSON.parse(text)
+                    mgr.monitors = raw.map(m => mgr.parseMonitor(m, raw))
+                }
                 catch (e) { mgr.errorText = "Não foi possível ler os monitores" }
             }
         }
@@ -71,7 +79,7 @@ Scope {
     }
     Timer { id: refreshTimer; interval: 300; onTriggered: mgr.refresh() }
 
-    function parseMonitor(m) {
+    function parseMonitor(m, all) {
         // availableModes: "2560x1440@59.95Hz"; agrupa as taxas por resolução, maiores primeiro
         var byRes = {}
         for (var mode of (m.availableModes || [])) {
@@ -91,7 +99,11 @@ Scope {
         var currentRate = m.refreshRate.toFixed(2)
         if (current) currentRate = current.rates.reduce((best, r) => Math.abs(r - m.refreshRate) < Math.abs(best - m.refreshRate) ? r : best)
 
+        // mirrorOf vem como o id do monitor de origem em texto, ou "none"
+        var source = m.disabled ? undefined : all.find(o => String(o.id) === String(m.mirrorOf))
+
         return { name: m.name, description: (m.make + " " + m.model).trim(), disabled: m.disabled,
+                 mirrorOf: source ? source.name : "",
                  width: m.width, height: m.height, currentRes: currentRes, currentRate: currentRate,
                  modes: modes, raw: m }
     }
@@ -103,16 +115,22 @@ Scope {
 
     function luaRule(spec) {
         if (spec.disabled) return "hl.monitor({ output = " + JSON.stringify(spec.output) + ", disabled = true })"
+        // só o espelhamento: modo, posição e escala da regra em uso continuam valendo. Reenviar a posição
+        // a deixaria fixa e empurraria os monitores que estão em "auto"
+        if (spec.mirrorOnly) return "hl.monitor({ output = " + JSON.stringify(spec.output) + ", mirror = " + JSON.stringify(spec.mirror) + " })"
         // disabled = false é obrigatório: as regras se somam por saída, e um disabled = true anterior
         // (inclusive o do hyprland.lua) continuaria valendo
         return "hl.monitor({ output = " + JSON.stringify(spec.output) + ", disabled = false, mode = " + JSON.stringify(spec.mode)
             + ", position = " + JSON.stringify(spec.position) + ", scale = " + spec.scale
-            + ", transform = " + spec.transform + " })"
+            + ", transform = " + spec.transform
+            // sempre presente, pelo mesmo motivo do disabled: só mirror = "" desfaz um espelhamento anterior
+            + ", mirror = " + JSON.stringify(spec.mirror || "") + " })"
     }
     function currentSpec(m) {
         if (m.disabled) return { output: m.name, disabled: true }
-        return { output: m.name, mode: m.currentRes + "@" + m.currentRate, position: m.raw.x + "x" + m.raw.y,
-                 scale: m.raw.scale, transform: m.raw.transform }
+        // duplicando, a posição informada é sempre a da origem, não a do monitor
+        return { output: m.name, mode: m.currentRes + "@" + m.currentRate, position: m.mirrorOf ? "auto" : m.raw.x + "x" + m.raw.y,
+                 scale: m.raw.scale, transform: m.raw.transform, mirror: m.mirrorOf }
     }
 
     // ── Aplicar, confirmar, desfazer ───────────────────────
@@ -142,7 +160,7 @@ Scope {
         return options.sort((a, b) => a - b)
     }
     readonly property string scaleNote: {
-        if (!pending || pending.next.disabled) return ""
+        if (!pending || pending.next.disabled || pending.next.mirrorOnly) return ""
         var m = find(pending.next.output)
         if (!m || m.disabled || sameScale(m.raw.scale, pending.next.scale)) return ""
         return "\nO Hyprland ajustou a escala para " + formatScale(m.raw.scale) + " nesta resolução"
@@ -153,6 +171,7 @@ Scope {
     function setMode(name, res, rate, scale) {
         var m = find(name)
         if (!m || m.disabled) return
+        if (m.mirrorOf) { errorText = "Pare de duplicar a tela antes de mudar a imagem"; return }
         if (scale === undefined) scale = suggestedScale(m, res)
         if (res === m.currentRes && rate === m.currentRate && sameScale(scale, m.raw.scale)) return
         apply(m, { output: name, mode: res + "@" + rate, position: m.raw.x + "x" + m.raw.y,
@@ -163,7 +182,7 @@ Scope {
         var m = find(name)
         if (!m || on === !m.disabled) return
         if (!on) {
-            if (activeCount <= 1) { errorText = "Não dá para desativar o único monitor ativo"; return }
+            if (activeCount <= 1 && !m.mirrorOf) { errorText = "Não dá para desativar o único monitor ativo"; return }
             apply(m, { output: name, disabled: true }, name + " desativado")
             return
         }
@@ -172,10 +191,23 @@ Scope {
                    scale: scaleFor(m.height), transform: m.raw.transform },
               name + " ativado")
     }
-    function apply(m, next, summary) {
+    // telas que `m` pode duplicar: ativas e próprias. Quem já é duplicado por outro não pode duplicar
+    function mirrorSourcesFor(m) {
+        if (m.disabled || monitors.some(o => o.mirrorOf === m.name)) return []
+        return monitors.filter(o => o.name !== m.name && !o.disabled && !o.mirrorOf).map(o => o.name)
+    }
+    function setMirror(name, source) {
+        var m = find(name)
+        if (!m || m.disabled || source === m.mirrorOf) return
+        if (source && mirrorSourcesFor(m).indexOf(source) === -1) { errorText = "Não dá para duplicar " + source + " em " + name; return }
+        apply(m, { output: name, mirrorOnly: true, mirror: source },
+              source ? name + " duplicando " + source : name + " com tela própria",
+              { output: name, mirrorOnly: true, mirror: m.mirrorOf })
+    }
+    function apply(m, next, summary, prev) {
         if (pending) { errorText = "Confirme a mudança anterior primeiro"; return }
         errorText = ""
-        pending = { next: next, prev: currentSpec(m), summary: summary }
+        pending = { next: next, prev: prev || currentSpec(m), summary: summary }
         applyProc.command = ["hyprctl", "eval", luaRule(next)]
         applyProc.running = true
     }
@@ -205,7 +237,7 @@ Scope {
     function keep() {
         if (!pending) return
         countdownTimer.stop()
-        persist(pending.next)
+        if (!pending.next.mirrorOnly) persist(pending.next)
         pending = null
     }
     function revert() {
